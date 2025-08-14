@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Float — Your Money, Unchained</title>
+  <meta name="description" content="Send, receive, and manage your money instantly — anywhere in the world. Join the waiting list for Float." />
+  <meta property="og:title" content="Float — Your Money, Unchained" />
+  <meta property="og:description" content="Instant cross‑border transfers, one wallet for all, low transparent fees. Join the waiting list." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-float.jpg" />
+  <meta name="theme-color" content="#0A1F44" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0A1F44;--teal:#1BC4B0;--ink:#0A1220;--muted:#6B7A90;--panel:#0f264f;--white:#fff}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0A1220;background:#f7f9fc}
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    /* Nav */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #e8eef7}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;gap:.6rem;align-items:center;font-weight:800;color:var(--bg)}
+    .logo{width:28px;height:28px;background:linear-gradient(135deg,var(--teal),#38e5d4);border-radius:8px;box-shadow:0 6px 20px rgba(27,196,176,.35)}
+    .menu{display:flex;gap:20px;align-items:center}
+    .menu a{font-weight:600;color:#243049;text-decoration:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:14px;border:0;background:var(--bg);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(10,31,68,.25);transition:transform .08s ease,box-shadow .2s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(10,31,68,.28)}
+    .btn.teal{background:var(--teal);color:#062025;box-shadow:0 8px 24px rgba(27,196,176,.25)}
+    .ghost{background:transparent;color:var(--bg);border:1px solid #d8e2f0;box-shadow:none}
+    /* Hero */
+    .hero{background:radial-gradient(1200px 600px at 80% -10%, #dff9f5 0%, rgba(223,249,245,0) 60%), #fff}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:72px 0}
+    .headline{font-size: clamp(32px, 6vw, 56px);line-height:1.05;margin:0 0 14px;font-weight:800;color:var(--bg)}
+    .sub{font-size: clamp(16px, 2.4vw, 20px);color:#334564;margin:0 0 28px}
+    .hero-card{background:#fff;border:1px solid #e8eef7;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(10,31,68,.08)}
+    .form{display:flex;gap:10px;flex-wrap:wrap}
+    .input{flex:1;min-width:220px;border:1px solid #d8e2f0;border-radius:14px;padding:14px 14px;font-size:16px}
+    .note{font-size:13px;color:#5d708d;margin-top:10px}
+    .mock{aspect-ratio:4/3;border-radius:22px;background:linear-gradient(135deg,#e3f5ff,#f6fffb);border:1px solid #d8e2f0;box-shadow:inset 0 0 0 1px #fff,0 12px 40px rgba(10,31,68,.12)}
+    /* Sections */
+    section{padding:72px 0}
+    h2{font-size: clamp(26px, 4vw, 34px);margin:0 0 14px;color:#0c1b36}
+    p.lead{color:#425777;max-width:800px}
+    .grid{display:grid;gap:18px}
+    .features{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .card{background:#fff;border:1px solid #e8eef7;border-radius:18px;padding:18px 18px 20px;box-shadow:0 10px 24px rgba(10,31,68,.06)}
+    .card h3{margin:8px 0 6px;font-size:18px;color:#0c1b36}
+    .card p{margin:0;color:#4a5f7f}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef7ff;color:#0c4a6e;font-size:12px;font-weight:700;letter-spacing:.2px}
+    .how{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    ol.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:0;margin:22px 0;list-style:none}
+    ol.steps li{background:#fff;border:1px solid #e8eef7;border-radius:16px;padding:16px 16px 18px;position:relative}
+    ol.steps li:before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:-12px;width:36px;height:36px;border-radius:10px;background:var(--teal);color:#05383a;display:grid;place-items:center;font-weight:800;box-shadow:0 8px 20px rgba(27,196,176,.25)}
+    /* FAQ */
+    details{background:#fff;border:1px solid #e8eef7;border-radius:14px;padding:14px;margin:8px 0}
+    summary{cursor:pointer;font-weight:700;color:#0c1b36}
+    /* Footer */
+    footer{background:#05142e;color:#dbe6ff;padding:42px 0;margin-top:40px}
+    footer .row{display:grid;grid-template-columns:1.2fr .8fr;gap:26px}
+    footer a{color:#cfe0ff;text-decoration:none}
+    .small{font-size:13px;color:#9fb1d6}
+    /* Responsive */
+    @media (max-width: 900px){.hero .wrap{grid-template-columns:1fr}.menu{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span><span>Float</span></div>
+      <nav class="menu" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a class="btn ghost" href="#waitlist">Join Waiting List</a>
+      </nav>
+      <a class="btn teal" href="#waitlist">Join Waiting List</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container wrap">
+        <div>
+          <h1 class="headline">Your Money, Unchained</h1>
+          <p class="sub">Send, receive, and manage your money instantly — anywhere in the world.</p>
+          <div class="hero-card" id="waitlist">
+            <form id="waitlistForm" class="form" autocomplete="on">
+              <input class="input" type="text" name="name" placeholder="Your name" aria-label="Your name" required />
+              <input class="input" type="email" name="email" placeholder="Email address" aria-label="Email address" required />
+              <button class="btn" type="submit">Join the Waiting List</button>
+            </form>
+            <p class="note">Be the first to know when Float goes live. No spam. Unsubscribe anytime.</p>
+            <p id="successMsg" class="note" style="display:none;color:#0a7a62;font-weight:600">Thanks! You’re on the list — check your inbox for a confirmation.</p>
+          </div>
+        </div>
+        <div class="mock" role="img" aria-label="Float app preview mockup"></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+        <h2>Why Choose Float?</h2>
+        <p class="lead">Instant cross‑border transfers, a secure multi‑currency wallet, peer‑to‑peer payments, and low, transparent fees — built with bank‑grade security.</p>
+        <div class="grid features">
+          <div class="card"><span class="pill">Speed</span><h3>Instant Transfers</h3><p>Send money in seconds, not days, across popular global corridors.</p></div>
+          <div class="card"><span class="pill">Wallet</span><h3>One Wallet for All</h3><p>Manage local currencies, stablecoins, and Float Coin in one place.</p></div>
+          <div class="card"><span class="pill">P2P</span><h3>Peer‑to‑Peer</h3><p>Pay friends, family, or businesses instantly with no hidden fees.</p></div>
+          <div class="card"><span class="pill">Fair</span><h3>Transparent Pricing</h3><p>Clear, low fees. What you see is what you pay — always.</p></div>
+          <div class="card"><span class="pill">Security</span><h3>Bank‑Grade Security</h3><p>Encryption, MFA, and multi‑layer risk controls from day one.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <div class="container">
+        <h2>How Float Works in 3 Steps</h2>
+        <ol class="steps">
+          <li><strong>Sign Up</strong><br>Create your free Float account in minutes.</li>
+          <li><strong>Add Funds</strong><br>Top up via local currency, bank transfer, or crypto.</li>
+          <li><strong>Send & Receive</strong><br>Transfer money instantly worldwide.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <h2>Our Mission: Financial Freedom for Everyone</h2>
+        <p class="lead">Money should move as freely as information. Float exists to remove borders, delays, and hidden costs — so anyone can participate in the global economy without limits.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <details>
+          <summary>How fast are Float transactions?</summary>
+          <p>Most transactions complete in seconds. Network conditions may vary by corridor.</p>
+        </details>
+        <details>
+          <summary>Is Float safe to use?</summary>
+          <p>Yes. We use bank‑grade encryption, secure infrastructure, and multi‑layer risk controls.</p>
+        </details>
+        <details>
+          <summary>Which countries are supported?</summary>
+          <p>We’re expanding quickly across major global corridors. Join the list to get notified for your region.</p>
+        </details>
+        <details>
+          <summary>Do I need Float Coin to use Float?</summary>
+          <p>No. You can use local currency or stablecoins without purchasing Float Coin.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2>Let’s Talk</h2>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px">
+          <div class="card">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:hello@floatapp.com">hello@floatapp.com</a></p>
+            <p>Social: <a href="#">Facebook</a> · <a href="#">Twitter</a> · <a href="#">LinkedIn</a> · <a href="#">Instagram</a></p>
+          </div>
+          <div class="card">
+            <h3>Message</h3>
+            <form id="contactForm" class="form">
+              <input class="input" type="text" name="name" placeholder="Your name" required>
+              <input class="input" type="email" name="email" placeholder="Email" required>
+              <input class="input" type="text" name="message" placeholder="Message" required>
+              <button class="btn teal" type="submit">Send Message</button>
+            </form>
+            <p id="contactMsg" class="note" style="display:none;color:#0a7a62;font-weight:600">Thanks! We’ll get back to you soon.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div>
+          <div class="brand" style="color:#dbe6ff"><span class="logo"></span>Float</div>
+          <p class="small">© <span id="year"></span> Float. All rights reserved.</p>
+        </div>
+        <div>
+          <p class="small">Don’t miss the launch — join our waiting list today!</p>
+          <form id="footerForm" class="form">
+            <input class="input" type="email" name="email" placeholder="Email address" required>
+            <button class="btn" type="submit">Join</button>
+          </form>
+          <p id="footerMsg" class="note" style="display:none;color:#a7ffef">You’re on the list!</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // —— CONFIG ————————————————————————————————————————————————
+    // Replace these URLs to hook into your backend or email provider:
+    const WAITLIST_ENDPOINT = "https://YOUR_BACKEND.example/waitlist";  // POST { name, email }
+    const CONTACT_ENDPOINT  = "https://YOUR_BACKEND.example/contact";   // POST { name, email, message }
+
+    // —— UTIL ——————————————————————————————————————————————————
+    const postJSON = async (url, data) => {
+      try {
+        const res = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        if(!res.ok) throw new Error('Network response was not ok');
+        return await res.json().catch(()=>({ok:true}));
+      } catch (e){
+        console.warn('POST failed, falling back to local simulation:', e.message);
+        // Fallback: simulate success for offline export/use
+        return { ok:true, simulated:true };
+      }
+    };
+
+    const setYear = ()=>{ document.getElementById('year').textContent = new Date().getFullYear(); };
+
+    // —— WAITLIST HANDLERS ————————————————————————————————————
+    const waitlistForm  = document.getElementById('waitlistForm');
+    const successMsg    = document.getElementById('successMsg');
+    const footerForm    = document.getElementById('footerForm');
+    const footerMsg     = document.getElementById('footerMsg');
+
+    waitlistForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = new FormData(waitlistForm);
+      const payload = { name: form.get('name'), email: form.get('email'), source:'hero' };
+      const res = await postJSON(WAITLIST_ENDPOINT, payload);
+      if(res){ successMsg.style.display='block'; waitlistForm.reset(); }
+    });
+
+    footerForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = new FormData(footerForm);
+      const payload = { email: form.get('email'), source:'footer' };
+      const res = await postJSON(WAITLIST_ENDPOINT, payload);
+      if(res){ footerMsg.style.display='block'; footerForm.reset(); }
+    });
+
+    // —— CONTACT HANDLER ——————————————————————————————————————
+    const contactForm = document.getElementById('contactForm');
+    const contactMsg  = document.getElementById('contactMsg');
+    contactForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = new FormData(contactForm);
+      const payload = { name: form.get('name'), email: form.get('email'), message: form.get('message') };
+      const res = await postJSON(CONTACT_ENDPOINT, payload);
+      if(res){ contactMsg.style.display='block'; contactForm.reset(); }
+    });
+
+    // Init
+    setYear();
+  </script>
+</body>
+</html>
